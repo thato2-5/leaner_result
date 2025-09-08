@@ -1,0 +1,106 @@
+/* Main styles */
+body {
+    padding-top: 20px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Form styles */
+.form-control, .form-select {
+    border-radius: 5px;
+}
+
+.invalid-feedback {
+    color: #dc3545;
+}
+
+/* Alert styles */
+.alert {
+    border-radius: 5px;
+}
+
+/* Badge styles */
+.badge {
+    font-size: 0.85em;
+    padding: 0.35em 0.65em;
+}
+
+/* Button styles */
+.btn {
+    border-radius: 5px;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+}
+
+/* Table styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+}
+
+/* Dashboard chart containers */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Footer styles */
+footer {
+    margin-top: 50px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .table-responsive {
+        margin-bottom: 1rem;
+    }
+}
+
+JavaScript (static/js/main.js)
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    });
+    
+    // Enable popovers
+    var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl)
+    });
+    
+    // Flash message auto-dismiss
+    var alertList = document.querySelectorAll('.alert')
+    alertList.forEach(function (alert) {
+        setTimeout(function() {
+            bootstrap.Alert.getInstance(alert).close();
+        }, 5000);
+    });
+});
+

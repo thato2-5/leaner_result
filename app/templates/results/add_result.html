@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Add Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Add New Result</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('results.add_result') }}">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.student.label(class="form-label") }}
+                        {{ form.student(class="form-select") }}
+                        {% if form.student.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.student.errors[0] }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.subject.label(class="form-label") }}
+                        {{ form.subject(class="form-select") }}
+                        {% if form.subject.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.subject.errors[0] }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.score.label(class="form-label") }}
+                            <div class="input-group">
+                                {{ form.score(class="form-control") }}
+                                <span class="input-group-text">%</span>
+                            </div>
+                            {% if form.score.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.score.errors[0] }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.term.label(class="form-label") }}
+                            {{ form.term(class="form-select") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.academic_year.label(class="form-label") }}
+                        {{ form.academic_year(class="form-control") }}
+                        {% if form.academic_year.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.academic_year.errors[0] }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.comments.label(class="form-label") }}
+                        {{ form.comments(class="form-control", rows=3) }}
+                    </div>
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
